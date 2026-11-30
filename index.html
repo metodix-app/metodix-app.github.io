@@ -85,13 +85,18 @@ main{padding-bottom:110px}
 .diag svg{display:block;width:100%;height:auto;max-height:360px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:12.5px;color:#E6EEE8}
 .legend span{display:inline-flex;align-items:center;gap:5px}
+.diag .legend,.legend-bank{display:grid;grid-template-columns:auto 1fr;column-gap:22px;row-gap:6px;align-items:start;margin-top:8px}
+.lg-c{display:grid;gap:5px;align-content:start}
+.lg-c.lg-o{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:14px}
+.legend .ic{display:inline-flex;align-items:center;justify-content:flex-start;width:28px;flex:none;font-style:normal}
+.diag .legend .med{grid-column:1/-1;justify-self:end;margin:0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%}
 .legend i.l{width:18px;height:0;border-radius:0;border-top:2px solid #fff}
 .legend i.ld{width:18px;height:0;border-radius:0;border-top:2px dashed #fff}
 .legend i.lc{width:18px;height:0;border-radius:0;border-top:2px dotted #F2C14E}
 .diag .legend svg,.legend svg{display:inline-block;vertical-align:middle;flex:none;width:26px;height:10px}
 .diag .legend svg.s,.legend svg.s{width:12px;height:12px}
-.legend .med{margin-left:auto;opacity:.85}
+.legend .med{opacity:.85}
 .legend-bank{background:#2F5E3B;border-radius:10px;padding:8px 10px;margin:10px 0 4px}
 .tdesc .jug{margin:0 0 8px}
 .tdesc .jug>b{display:block}
@@ -511,7 +516,7 @@ function diag(d, small){
   });
   var used = {}; (d.p||[]).forEach(function(p){ used[p[0]] = 1; if(p[4]) used.bal = 1; }); (d.f||[]).forEach(function(f){ used['f'+f[0]] = 1; }); if((d.k||[]).length) used.k = 1;
   var lg = leyendaItems(used);
-  return '<div class="diag"><svg viewBox="'+vb+'" role="img" aria-label="Diagrama del ejercicio, espacio de '+w+' por '+h+' metros">'+o.join('')+'</svg>'+(small ? '' : '<div class="legend">'+lg.join('')+'<span class="med">'+w+' × '+h+' m</span></div>')+'</div>';
+  return '<div class="diag"><svg viewBox="'+vb+'" role="img" aria-label="Diagrama del ejercicio, espacio de '+w+' por '+h+' metros">'+o.join('')+'</svg>'+(small ? '' : '<div class="legend">'+lg+'<span class="med">'+w+' × '+h+' m</span></div>')+'</div>';
 }
 
 var LG_SVG = {
@@ -522,21 +527,20 @@ var LG_SVG = {
   bal:'<svg class="s" viewBox="0 0 12 12" width="12" height="12"><circle cx="6" cy="6" r="4" fill="#fff" stroke="#111" stroke-width="1"/></svg>'
 };
 function leyendaItems(used){
-  var lg = [], all = !used;
-  used = used || {};
-  lg.push('<span>' + LG_SVG.fp + 'Pase</span>');
-  lg.push('<span>' + LG_SVG.fm + 'Movimiento sin balón</span>');
-  lg.push('<span>' + LG_SVG.fc + 'Conducción</span>');
-  if(all || used.a) lg.push('<span><i style="background:'+COL.a+';border:1.5px solid #fff"></i>' + (used.b || all ? 'Equipo' : 'Jugador') + '</span>');
-  if(all || used.b) lg.push('<span><i style="background:'+COL.b+'"></i>Rival</span>');
-  if(all || used.c) lg.push('<span><i style="background:'+COL.c+'"></i>Comodín</span>');
-  if(all || used.p) lg.push('<span><i style="background:'+COL.p+';border:1.5px solid #F2C14E"></i>Portero</span>');
-  if(used.e) lg.push('<span><i style="background:'+COL.e+'"></i>Entrenador</span>');
-  if(all || used.k) lg.push('<span>' + LG_SVG.k + 'Cono, pica o maniquí</span>');
-  if(all || used.bal) lg.push('<span>' + LG_SVG.bal + 'Balón</span>');
-  return lg;
+  var all = !used; used = used || {};
+  function it(ic, t){ return '<span><em class="ic">' + ic + '</em>' + t + '</span>'; }
+  function dot(c, extra){ return '<i style="background:' + c + (extra || '') + '"></i>'; }
+  var lin = [it(LG_SVG.fp, 'Pase'), it(LG_SVG.fm, 'Movimiento sin balón'), it(LG_SVG.fc, 'Conducción')], ot = [];
+  if(all || used.a) ot.push(it(dot(COL.a, ';border:1.5px solid #fff'), used.b || all ? 'Equipo' : 'Jugador'));
+  if(all || used.b) ot.push(it(dot(COL.b), 'Rival'));
+  if(all || used.c) ot.push(it(dot(COL.c), 'Comodín'));
+  if(all || used.p) ot.push(it(dot(COL.p, ';border:1.5px solid #F2C14E'), 'Portero'));
+  if(used.e) ot.push(it(dot(COL.e), 'Entrenador'));
+  if(all || used.k) ot.push(it(LG_SVG.k, 'Cono, pica o maniquí'));
+  if(all || used.bal) ot.push(it(LG_SVG.bal, 'Balón'));
+  return '<div class="lg-c">' + lin.join('') + '</div><div class="lg-c lg-o">' + ot.join('') + '</div>';
 }
-function leyenda(){ return '<div class="legend legend-bank" aria-label="Leyenda de los diagramas">' + leyendaItems(null).join('') + '</div>'; }
+function leyenda(){ return '<div class="legend legend-bank" aria-label="Leyenda de los diagramas">' + leyendaItems(null) + '</div>'; }
 
 /* ================= BORRADORES ================= */
 function tipoFor(tid, f){
@@ -581,7 +585,7 @@ function candidates0(slot, etapa, pr, tipo){
   var pri = BANK.filter(function(b){ return b.s === 'pri' && et(b) && prOk(b, pr); });
   if(slot === 'p1'){
     var simp = pri.filter(function(b){ return b.sv === 'a' && !tiro(b); }), sin = pri.filter(function(b){ return !b.sv && !tiro(b); });
-    return simp.concat(sin, BANK.filter(function(b){ return b.s === 'rue' && et(b) && !tiro(b) && (!b.dos || prOk(b, pr)); }));
+    return simp.concat(sin, BANK.filter(function(b){ return b.s === 'rue' && et(b) && !tiro(b); }));
   }
   if(slot === 'p2'){
     var fin = pri.filter(function(b){ return tiro(b) && !b.sv; }).concat(pri.filter(function(b){ return tiro(b) && b.sv; }));
@@ -595,8 +599,8 @@ function fromBank(b, slot, dur, pr){
   return {k:uid(), bid:b.id, slot:slot, nombre:b.n, dur:dur, obj:b.o, org:b.g.replace('{regla}', REGLA[pr] || REGLA.jc), cons:b.c, esp:b.esp || '', fic:f, carga:b.ser ? b.ser : carga(dur, f.di), src:b.src ? b.src+(b.cat ? ' · '+b.cat : '') : '', dec:'pend'};
 }
 function club(list){
-  if(MODQ === 'sala'){ var sp = list.filter(function(b){ return b.mod === 'sala'; }); if(sp.length) return sp.concat(list.filter(function(b){ return b.dos && b.mod !== 'sala'; })); }
-  var d = list.filter(function(b){ return b.dos; }); return d.length ? d : list;
+  if(MODQ === 'sala'){ var sp = list.filter(function(b){ return b.mod === 'sala'; }); if(sp.length) return sp.concat(list.filter(function(b){ return b.mod === 'ambos'; })); }
+  return list;
 }
 function makeDraft(tid, f, tipo){
   var prevQ = MODQ; MODQ = (team(tid) || {}).mod || null;
