@@ -1983,7 +1983,11 @@ var COMPETICIONES = ['Liga', 'Copa', 'Amistoso', 'Torneo'];
 function faseNom(k){ var f = FASES.find(function(x){ return x[0] === k; }); return f ? f[1] : ''; }
 function temporadaDe(f){ if(!f) return ''; var y = +f.slice(0, 4), m = +f.slice(5, 7), a = m >= 7 ? y : y - 1; return a + '-' + String(a + 1).slice(2); }
 function rivalKey(n){ return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
-function puedeFicha(tid){ return !!SB && !S.readOnly && ME.teams.indexOf(tid) >= 0; }
+/* Crear fichas: los entrenadores del equipo y coordinación (de cualquier equipo del club). */
+function puedeFicha(tid){ return !!SB && !S.readOnly && (ME.teams.indexOf(tid) >= 0 || ME.owner); }
+/* Editar una ficha que ya existe: los entrenadores del equipo; coordinación solo las que creó ella.
+   Las de un entrenador, coordinación las ve en solo lectura y sin sus apuntes. (Lo mismo comprueba la base de datos.) */
+function puedeEditarFicha(tid, fx){ if(!SB || S.readOnly) return false; if(ME.teams.indexOf(tid) >= 0) return true; return !!ME.owner && (!fx || fx.autor === ME.uid); }
 function fichaDe(pid){ return S.fichas[pid] || null; }
 /* Datos del partido: el documento del calendario o, si no se puede leer, la copia guardada en la ficha */
 function partidoDe(pid){ var p = S.partidos[pid]; if(p) return p; var f = S.fichas[pid]; return f && f.data && f.data.partido ? Object.assign({id: pid, equipo: f.equipo}, f.data.partido) : null; }
@@ -2036,7 +2040,7 @@ function vPartidosLista(){
   if(tk.length > 1) h += '<div class="row" style="margin-bottom:10px">' + tk.map(function(x){ return '<button type="button" class="chip" data-fp="temp" data-v="' + esc(x) + '" aria-pressed="' + (x === temp) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
   if(S.fichasErr) h += '<p class="banner">Las fichas de partido todavía no están activadas en la base de datos (falta aplicar <b>fichas-partido.sql</b>).</p>';
   if(puedeFicha(t.id)) h += S.view.nuevo ? vNuevoPartidoFicha(t) : '<button type="button" class="btn" data-fp="nuevo" style="margin-bottom:12px">+ Nuevo partido</button>';
-  else if(ME.owner) h += '<p class="note">Coordinación ve las fichas en solo lectura. Las rellena el entrenador del equipo.</p>';
+  if(ME.owner && ME.teams.indexOf(t.id) < 0) h += '<p class="note">Como coordinación puedes crear y rellenar fichas. Las que hace el entrenador las ves en solo lectura y sin sus apuntes privados.</p>';
   h += lista.length ? '<ul class="list">' + lista.map(function(p){
     return '<li><button type="button" class="item" data-pt="abrir" data-id="' + esc(p.id) + '"><span class="date partido-d">' + fdate(p.fecha, 'day') + '<small>' + fdate(p.fecha, 'mon') + '</small></span>' +
       '<span><span class="iname">' + esc(vsTxt(p)) + '</span><span class="isub">' + [p.tipo || 'Liga', p.jornada ? 'Jornada ' + p.jornada : '', idaOVuelta(p), p.local ? 'En casa' : 'Fuera'].filter(Boolean).map(esc).join(' · ') + '</span>' +
@@ -2090,13 +2094,13 @@ function leerFicha(){
 function vPartido(){
   var p0 = partidoDe(S.view.id); if(!p0) return vHome();
   var t = team(p0.equipo), fx = fichaDe(p0.id);
-  var edita = puedeFicha(p0.equipo) && !(fx && fx.estado === 'cerrada' && !S.view.reabrir);
-  if(!edita) return vFichaLectura(p0, fx, puedeFicha(p0.equipo));
+  var mia = puedeEditarFicha(p0.equipo, fx), edita = mia && !(fx && fx.estado === 'cerrada' && !S.view.reabrir);
+  if(!edita) return vFichaLectura(p0, fx, mia);
   if(!S.view.f){ S.view.f = Object.assign(fichaVacia(), fx ? JSON.parse(JSON.stringify(fx.data || {})) : {}); S.view.pd = JSON.parse(JSON.stringify(p0)); S.view.apunte = S.apuntes[p0.id] || ''; }
   var f = S.view.f, p = S.view.pd, ida = fichaIda(p);
   var h = '<div class="subbar"><div class="inner"><button type="button" data-fp="lista" data-t="' + esc(p.equipo) + '">‹ Partidos</button><span class="sbt">' + esc(t ? t.n : '') + ' · Ficha de partido</span></div></div><main class="inner fp">';
   h += '<div class="fp-cab"><div><span class="fp-eyebrow">' + esc([p.jornada ? 'Jornada ' + p.jornada : '', f.idaVuelta || idaOVuelta(p)].filter(Boolean).join(' · ')) + '</span><h2>' + esc(vsTxt(p)) + '</h2>' +
-    '<span class="isub">' + (fx ? (fx.estado === 'cerrada' ? 'Ficha cerrada (reabierta para editar)' : 'Borrador guardado ' + esc(horaCorta(fx.actualizado))) : 'Ficha nueva') + ' · La rellena el entrenador · la ve coordinación</span></div></div>';
+    '<span class="isub">' + (fx ? (fx.estado === 'cerrada' ? 'Ficha cerrada (reabierta para editar)' : 'Borrador guardado ' + esc(horaCorta(fx.actualizado))) : 'Ficha nueva') + ' · ' + (ME.teams.indexOf(p.equipo) >= 0 ? 'La ve coordinación, sin tus apuntes' : 'Ficha de coordinación; el entrenador del equipo también puede completarla') + '</span></div></div>';
   if(ida) h += vResumenIda(ida);
   // Datos
   h += '<section class="card fp-sec"><h3 class="fp-h3">Datos del partido</h3><div class="grid2">' + rivalSelect(t, p.rival, 'fd-r') +
