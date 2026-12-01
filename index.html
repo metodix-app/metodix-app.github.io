@@ -414,6 +414,10 @@ body.oscuro .fp-dorsal{background:var(--gold);color:var(--on-gold)}
 .fp-res-big{font:700 40px/1 var(--display);margin:4px 0}
 .fp-nuevo{margin-bottom:12px;border-top:5px solid var(--gold)}
 .fp textarea{width:100%;box-sizing:border-box;resize:vertical}
+.bj-ops{display:grid;gap:10px;margin-top:10px}
+.bj-op{display:grid;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.bj-op b{font:700 19px/1.1 var(--display)}.bj-op span{font-size:14.5px;color:var(--muted)}
+.bj-op[aria-checked="true"]{border-color:var(--gold);box-shadow:inset 5px 0 0 var(--gold)}
 </style>
 </head>
 <body>
@@ -2181,7 +2185,7 @@ function vResumenIda(ida){
 /* Pantalla 3: ficha en solo lectura (coordinación, o el entrenador con la ficha cerrada) */
 function vFichaLectura(p, fx, esMio){
   var t = team(p.equipo), f = (fx && fx.data) || {}, coord = ME.owner && !esMio;
-  var h = '<div class="subbar"><div class="inner"><button type="button" data-fp="lista" data-t="' + esc(p.equipo) + '">‹ Partidos</button><span class="sbt">' + esc(t ? t.n : '') + ' · Ficha de partido' + (coord ? ' · Coordinación' : '') + '</span></div></div><main class="inner fp">';
+  var h = '<div class="subbar"><div class="inner">' + (S.miBaja ? '<button type="button" data-act="home">‹ Mis fichas</button>' : '<button type="button" data-fp="lista" data-t="' + esc(p.equipo) + '">‹ Partidos</button>') + '<span class="sbt">' + esc(t ? t.n : '') + ' · Ficha de partido' + (coord ? ' · Coordinación' : '') + '</span></div></div><main class="inner fp">';
   h += '<div class="fp-cab"><div><span class="fp-eyebrow">' + esc([p.jornada ? 'Jornada ' + p.jornada : '', f.idaVuelta || idaOVuelta(p)].filter(Boolean).join(' · ')) + '</span><h2>' + esc(vsTxt(p)) + '</h2>' +
     '<span class="isub">' + (fx ? 'Ficha de ' + esc(fx.autor_nombre || 'el entrenador') + ' · ' + (fx.estado === 'cerrada' ? 'cerrada el ' + esc(new Date(fx.cerrada_en).toLocaleDateString('es-ES')) : 'en borrador') : 'El entrenador todavía no ha rellenado la ficha') + '</span></div>' +
     (coord && fx && SB ? '<button type="button" class="btn" data-fp="comentar">Comentar al entrenador (correo)</button>' : '') + '</div>';
@@ -2199,10 +2203,8 @@ function vFichaLectura(p, fx, esMio){
     return '<div class="fp-fase"><div class="fp-fase-top"><b>' + x[1] + '</b><span class="fp-notas">' + [1, 2, 3, 4, 5].map(function(n){ return '<span class="fp-nota' + (o.n === n ? ' on' : '') + '">' + n + '</span>'; }).join('') + '</span></div><p class="fp-texto">' + esc(o.t || '—') + '</p></div>'; }).join('') + '</section>';
   h += '<section class="card fp-sec"><h3 class="fp-h3">Valoración del rival</h3><p class="note">' + FASES_TXT + '</p><p class="fp-texto">' + esc(f.rivalTxt || '—') + '</p></section>';
   h += '<section class="card fp-sec"><h3 class="fp-h3">Jugadores del rival</h3>' + jugadoresHtml(f) + '</section>';
-  if(esMio && !coord){
-    if(S.apuntes[p.id]) h += '<section class="card fp-sec fp-priv"><h3 class="fp-h3">Mis apuntes privados</h3><p class="note"><b>Solo los ves tú.</b></p><p class="fp-texto">' + esc(S.apuntes[p.id]) + '</p></section>';
-    if(!S.readOnly) h += '<div class="fp-acciones"><button type="button" class="btn ghost" data-fp="reabrir">Reabrir para editar</button></div>';
-  }
+  if(!coord && S.apuntes[p.id]) h += '<section class="card fp-sec fp-priv"><h3 class="fp-h3">Mis apuntes privados</h3><p class="note"><b>Solo los ves tú.</b></p><p class="fp-texto">' + esc(S.apuntes[p.id]) + '</p></section>';
+  if(esMio && !coord && !S.readOnly) h += '<div class="fp-acciones"><button type="button" class="btn ghost" data-fp="reabrir">Reabrir para editar</button></div>';
   return h + '</main>';
 }
 
@@ -2298,6 +2300,123 @@ function abreFichaEnlace(){
   else toast('No encuentro esa ficha en este club.');
 }
 
+/* ================= BAJA DE UN ENTRENADOR =================
+   Coordinación elige «Baja con 30 días» o «Baja definitiva». Lo hace la base de datos (dar_baja_entrenador):
+   aquí solo se pide y se enseña. Las fichas se quedan en el club, sin los apuntes privados. */
+S.bajas = []; S.miBaja = null;
+async function cargaBajas(){
+  if(!SB || !CUENTA || !ME.owner) return;
+  try{ var r = await SB.rpc('bajas_club', {c: CUENTA.club_id}); if(!r.error) S.bajas = r.data || []; }catch(e){}
+  if(S.ready) softRender();
+}
+async function miraMiBaja(){
+  if(!SB || !CUENTA) return;
+  try{ var r = await SB.rpc('mi_baja', {c: CUENTA.club_id}); if(!r.error && typeof r.data === 'string' && r.data){ S.miBaja = r.data; S.readOnly = true; if(S.ready) render(); } }catch(e){}
+}
+function fechaLarga(ts){ var d = new Date(ts); return isNaN(d) ? '' : d.toLocaleDateString('es-ES', {day: 'numeric', month: 'long', year: 'numeric'}); }
+function vBajasCoord(){
+  if(!S.bajas.length) return '';
+  return '<div class="card" style="margin-top:10px"><b style="font:700 19px/1.1 var(--display)">De baja (30 días)</b><p class="note" style="margin-top:4px">Solo pueden consultar y descargar sus fichas y apuntes. Se borran solos en la fecha indicada.</p><ul class="fp-lista">' +
+    S.bajas.map(function(x){ return '<li><b>' + esc(x.nombre || 'Entrenador') + '</b> · se borra el ' + esc(fechaLarga(x.hasta)) + '</li>'; }).join('') + '</ul></div>';
+}
+/* Pantalla 4 */
+function vDarBaja(){
+  var u = S.view.u, nom = who(u), modo = S.view.modo || '30dias';
+  var h = '<div class="subbar"><div class="inner"><button type="button" data-act="home">‹ Volver</button><span class="sbt">Coordinación · Entrenadores</span></div></div><main class="inner" style="max-width:640px">';
+  h += '<div class="card fp-sec bj"><h2 class="fp-h3" style="font-size:26px">Dar de baja a ' + esc(nom) + '</h2><p class="note">Elige cómo quieres hacerlo.</p>' +
+    '<div class="bj-ops" role="radiogroup" aria-label="Tipo de baja">' +
+    '<button type="button" class="bj-op" role="radio" aria-checked="' + (modo === '30dias') + '" data-bj="modo" data-v="30dias"><b>Baja con 30 días</b><span>Le llega un correo. Durante 30 días puede entrar solo para consultar y descargar en PDF sus fichas y sus apuntes privados. Pasado ese plazo, se borran su cuenta y sus apuntes.</span></button>' +
+    '<button type="button" class="bj-op" role="radio" aria-checked="' + (modo === 'definitiva') + '" data-bj="modo" data-v="definitiva"><b>Baja definitiva</b><span>Se borran hoy su cuenta y sus apuntes privados. Pierde el acceso al momento y no puede descargar nada.</span></button></div>' +
+    '<p class="banner">En los dos casos, las <b>fichas de partido se quedan en el club</b> (todo menos los apuntes privados). Si también está en otro club de Metodix, allí no se toca nada.</p>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn ghost" data-act="home">Cancelar</button>' +
+    '<button type="button" class="btn' + (modo === 'definitiva' ? ' danger' : '') + '" data-bj="confirmar">' + (modo === 'definitiva' ? (S.view.seguro ? 'Pulsa otra vez: se borra ya' : 'Dar de baja definitiva') : 'Dar de baja con 30 días') + '</button></div></div>';
+  return h + '</main>';
+}
+/* Lo que ve el entrenador durante sus 30 días */
+function misFichas(){ return Object.keys(S.fichas).map(function(k){ return S.fichas[k]; }).filter(function(f){ return f.autor === ME.uid; }).sort(function(a, b){ return (b.fecha || '').localeCompare(a.fecha || ''); }); }
+function vMiBaja(){
+  var l = misFichas(), sueltos = Object.keys(S.apuntes).filter(function(k){ return S.apuntes[k] && !S.fichas[k]; });
+  var h = '<main class="inner" style="max-width:720px"><div class="card fp-sec" style="border-top:6px solid var(--gold)"><h2 class="fp-h3" style="font-size:26px">Tu acceso a ' + esc(S.clubName || 'este club') + ' está de baja</h2>' +
+    '<p>Hasta el <b>' + esc(fechaLarga(S.miBaja)) + '</b> puedes consultar y descargar en PDF tus fichas de partido y tus apuntes privados. No se puede editar nada.</p>' +
+    '<p class="note">Ese día se borrarán tus apuntes privados y tu acceso a este club. Las fichas de partido se quedan en el club, sin tus apuntes.</p>' +
+    (l.length || sueltos.length ? '<button type="button" class="btn" data-bj="pdfTodo">Descargar todo en PDF</button>' : '') + '</div>';
+  h += '<div class="section-h"><h2>Mis fichas</h2><span>' + l.length + '</span></div>';
+  h += l.length ? '<ul class="list">' + l.map(function(f){ var p = partidoDe(f.partido_id) || {};
+    return '<li><div class="item" style="cursor:default"><span class="date partido-d">' + fdate(p.fecha || f.fecha, 'day') + '<small>' + fdate(p.fecha || f.fecha, 'mon') + '</small></span><span><span class="iname">' + esc(vsTxt(p)) + '</span><span class="isub">' + (S.apuntes[f.partido_id] ? 'Con tus apuntes privados' : 'Sin apuntes') + '</span>' +
+      '<span class="row" style="margin-top:6px"><button type="button" class="btn small ghost" data-pt="abrir" data-id="' + esc(f.partido_id) + '">Ver</button><button type="button" class="btn small" data-bj="pdf" data-id="' + esc(f.partido_id) + '">PDF</button></span></span></div></li>';
+  }).join('') + '</ul>' : '<p class="note">No tienes fichas de partido en este club.</p>';
+  return h + '</main>';
+}
+/* ---------- PDF de fichas (con los apuntes de quien descarga) ---------- */
+function rgb(hex, def){ var n = parseInt(String(hex || def).slice(1), 16); return isNaN(n) ? rgb(def, '#000000') : [(n>>16)&255, (n>>8)&255, n&255]; }
+function pdfLimpio(t){ return String(t == null ? '' : t).replace(/[′’‘]/g, "'").replace(/[“”«»]/g, '"').replace(/→/g, '->').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x00-\xFF]/g, ''); }
+async function fichasPdf(lista){
+  var J = (await loadJsPdf()).jsPDF, doc = new J({unit: 'mm', format: 'a4'});
+  var c1 = rgb(CUENTA && CUENTA.color1, '#0E1B3D'), c2 = rgb(CUENTA && CUENTA.color2, '#C9A227'), oscuro1 = (0.299*c1[0] + 0.587*c1[1] + 0.114*c1[2]) < 150;
+  var NAV = oscuro1 ? c1 : [30, 30, 30], M = 14, W = 182, y = 0;
+  function nueva(){ doc.addPage(); y = 16; }
+  function hueco(h){ if(y + h > 282){ nueva(); } }
+  function txt(t, sz, st, col, ind){ doc.setFont('helvetica', st || 'normal'); doc.setFontSize(sz); doc.setTextColor.apply(doc, col || [25, 25, 30]);
+    var ls = doc.splitTextToSize(pdfLimpio(t), W - (ind || 0)); ls.forEach(function(l){ hueco(sz * 0.45); doc.text(l, M + (ind || 0), y); y += sz * 0.45; }); }
+  function titulo(t){ y += 3; hueco(10); doc.setFillColor.apply(doc, c2); doc.rect(M, y - 4, 2, 6, 'F'); txt(t.toUpperCase(), 11, 'bold', NAV, 4); y += 1; }
+  lista.forEach(function(f, i){
+    if(i) doc.addPage(); y = 0;
+    var p = partidoDe(f.partido_id) || {}, d = f.data || {};
+    doc.setFillColor.apply(doc, NAV); doc.rect(0, 0, 210, 26, 'F'); doc.setFillColor.apply(doc, c2); doc.rect(0, 26, 210, 2, 'F');
+    y = 10; txt(((p.jornada ? 'Jornada ' + p.jornada + ' · ' : '') + (d.idaVuelta ? d.idaVuelta + ' · ' : '') + (S.clubName || '')).trim(), 9, 'bold', c2);
+    y = 19; txt(vsTxt(p) + (resTxt(p) ? '   ' + resTxt(p) : ''), 16, 'bold', [255, 255, 255]); y = 36;
+    txt([fdate(p.fecha, 'short'), p.hora, p.campo, p.tipo || 'Liga', p.local ? 'Local' : 'Visitante', 'Ficha de ' + (f.autor_nombre || '')].filter(Boolean).join(' · '), 9, 'normal', [90, 90, 100]);
+    titulo('Sistemas de juego'); txt('Inicial ' + (S.clubName || 'nuestro') + ': ' + (d.sisPropio || '-') + '    Inicial rival: ' + (d.sisRival || '-'), 10);
+    (d.cambios || []).forEach(function(c){ txt('- ' + (c.eq === 'rival' ? 'Rival' : 'Propio') + ', min. ' + (c.min || '?') + (c.marcador ? ' (' + c.marcador + ')' : '') + ': ' + (c.de || '?') + ' -> ' + (c.a || '?') + (c.motivo ? '. ' + c.motivo : ''), 10, 'normal', null, 3); });
+    titulo('Goles'); if(!(d.goles || []).length) txt('Sin goles anotados.', 10);
+    (d.goles || []).forEach(function(g){ txt('- ' + (g.min ? g.min + "' " : '') + (g.lado === 'contra' ? 'En contra' : 'A favor') + ' · ' + (faseNom(g.origen) || 'Sin origen') + (g.desc ? ': ' + g.desc : ''), 10, 'normal', null, 3); });
+    titulo('Valoración de nuestro equipo');
+    FASES.forEach(function(x){ var o = (d.fases || {})[x[0]] || {}; txt(x[1] + ': ' + (o.n || '-') + '/5' + (o.t ? '. ' + o.t : ''), 10); y += 0.6; });
+    titulo('Valoración del rival'); txt(d.rivalTxt || '-', 10);
+    titulo('Jugadores del rival');
+    [['mas', 'Más daño'], ['menos', 'Menos daño']].forEach(function(l){ (d[l[0]] || []).forEach(function(j){ txt('- ' + l[1] + ': ' + (j.dorsal ? 'n.º ' + j.dorsal : '') + (j.pos ? ', ' + j.pos : '') + (j.txt ? '. ' + j.txt : ''), 10, 'normal', null, 3); }); });
+    if(!(d.mas || []).length && !(d.menos || []).length) txt('Sin jugadores anotados.', 10);
+    if(S.apuntes[f.partido_id]){ titulo('Mis apuntes privados'); txt(S.apuntes[f.partido_id], 10); }
+  });
+  return doc.output('arraybuffer');
+}
+async function descargaPdf(lista, nombre){
+  var buf = await fichasPdf(lista); window.__lastPdf = buf.slice(0);
+  if(S.dl) await S.dl.save({filename: nombre, data: new Blob([buf], {type: 'application/pdf'})});
+}
+document.addEventListener('click', async function(e){
+  var b = e.target.closest('[data-bj]'); if(!b || !SB) return;
+  var a = b.dataset.bj;
+  if(a === 'abrir'){ go({name: 'darBaja', u: b.dataset.u, modo: '30dias'}); return; }
+  if(a === 'modo'){ S.view.modo = b.dataset.v; S.view.seguro = false; stay(); return; }
+  b.disabled = true;
+  try{
+    if(a === 'confirmar'){
+      var modo = S.view.modo || '30dias';
+      if(modo === 'definitiva' && !S.view.seguro){ S.view.seguro = true; stay(); return; }
+      var nom = who(S.view.u), u = S.view.u;
+      var r = await SB.rpc('dar_baja_entrenador', {c: CUENTA.club_id, u: u, modo: modo});
+      if(r.error) throw r.error;
+      delete S.asig[u];
+      var aviso = '';
+      if(modo === '30dias'){
+        var r2 = await SB.functions.invoke('aviso-baja', {body: {club_id: CUENTA.club_id, user_id: u}});
+        if(r2.error) aviso = ' No se ha podido enviar el correo: avísale tú.';
+      }
+      await cargaBajas();
+      toast((modo === 'definitiva' ? nom + ' ya no tiene acceso. Sus fichas se quedan en el club.' : nom + ' tiene 30 días para descargar sus fichas.') + aviso);
+      go({name: 'home'});
+    } else if(a === 'pdf' || a === 'pdfTodo'){
+      var l = a === 'pdf' ? [S.fichas[b.dataset.id]] : misFichas();
+      var sueltos = Object.keys(S.apuntes).filter(function(k){ return S.apuntes[k] && !S.fichas[k]; });
+      if(a === 'pdfTodo') sueltos.forEach(function(k){ l.push({partido_id: k, data: {}, autor_nombre: CUENTA.nombre || ''}); });
+      await descargaPdf(l.filter(Boolean), a === 'pdf' ? 'Ficha_' + b.dataset.id + '.pdf' : 'Mis_fichas_' + (S.clubName || 'club').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_') + '.pdf');
+      toast('PDF descargado');
+    }
+  }catch(err){ toast(err && err.message === 'jspdf' ? 'No se ha podido cargar el generador de PDF. Revisa la conexión.' : 'No se ha podido completar: ' + ((err && err.message) || '')); }
+  b.disabled = false;
+});
+
 async function init(){
   var db = null, u = null;
   if(window.claude && typeof window.claude.use === 'function'){
@@ -2320,7 +2439,7 @@ async function init(){
     db = x.db; S.dl = x.dl; u = x.u; S.user = u;
     ME.owner = !!(await u.isOwner()); ME.uid = await u.id();
     if(ME.owner) setTimeout(cargaInv, 2500);
-    cargaFichas();
+    cargaFichas(); miraMiBaja(); if(ME.owner) setTimeout(cargaBajas, 2000);
     setTimeout(cargaProps, 1800);
   }
   if(!db){ ME.owner = true; loadLocal(); S.ready = true; ajustaTodas(); render(); return; }
@@ -2813,10 +2932,11 @@ function vAccesos(){
     }).join('') + '</div>';
   }
   h += vAltas();
+  h += vBajasCoord();
   var us = Object.keys(S.asig);
   h += '<div class="card" style="display:grid;gap:12px;margin-top:10px">' + (us.length ? us.map(function(u){
     var ts = S.asig[u] || [];
-    return '<div><div class="row" style="justify-content:space-between"><b style="font:600 18px/1.1 var(--display)">' + esc(who(u)) + '</b>' + (ts.length ? '' : '<span class="pill bad">Sin acceso</span>') + '</div><div class="days" style="margin-top:6px">' + TEAMS.map(function(t){ return '<label><input type="checkbox" data-act="asigT" data-u="' + esc(u) + '" data-t="' + t.id + '"' + (ts.indexOf(t.id) >= 0 ? ' checked' : '') + '> ' + esc(t.n) + '</label>'; }).join('') + '</div></div>';
+    return '<div><div class="row" style="justify-content:space-between"><b style="font:600 18px/1.1 var(--display)">' + esc(who(u)) + '</b>' + '<span class="row">' + (ts.length ? '' : '<span class="pill bad">Sin acceso</span>') + (SB && u !== ME.uid ? '<button type="button" class="btn small danger" data-bj="abrir" data-u="' + esc(u) + '">Dar de baja</button>' : '') + '</span>' + '</div><div class="days" style="margin-top:6px">' + TEAMS.map(function(t){ return '<label><input type="checkbox" data-act="asigT" data-u="' + esc(u) + '" data-t="' + t.id + '"' + (ts.indexOf(t.id) >= 0 ? ' checked' : '') + '> ' + esc(t.n) + '</label>'; }).join('') + '</div></div>';
   }).join('') : '<p class="note" style="margin:0">Todavía no hay entrenadores. '+(SB ? 'Dales de alta arriba con su correo, o pásales el código del club para que se registren ellos.' : 'Comparte la plataforma con ellos: al entrar, cada uno elige su equipo y te llega aquí la solicitud.')+'</p>') + '</div>';
   return h;
 }
@@ -2926,10 +3046,12 @@ function render(){
   if(S.acceso){ if(!document.getElementById('acceso')) app.innerHTML = vLogin(S.acceso, S.accesoMsg); return; }
   if(!S.ready){ app.innerHTML = '<p class="loading">Cargando…</p>'; return; }
   var y = window.scrollY;
-  if(S.view.name === 'session'){
+  if(S.miBaja && S.view.name !== 'partido'){ app.innerHTML = vMiBaja(); }
+  else if(S.view.name === 'session'){
     var s = S.view.s; if(s && S.sessions[s.id] && S.sessions[s.id] !== s && !s.dirty && (S.sessions[s.id].actualizado || 0) > (s.actualizado || 0)) S.view.s = JSON.parse(JSON.stringify(S.sessions[s.id]));
     app.innerHTML = vSession();
   } else if(S.view.name === 'partido') app.innerHTML = vPartido();
+  else if(S.view.name === 'darBaja') app.innerHTML = vDarBaja();
   else if(S.view.name === 'partidos') app.innerHTML = vPartidosLista();
   else if(S.view.name === 'evjug') app.innerHTML = vEvJugador();
   else if(S.view.name === 'evaluar') app.innerHTML = vEvaluar();
