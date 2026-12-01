@@ -841,9 +841,14 @@ async function chuletaPdf(s){
   for(var ki = 0; ki < ks.length; ki++){ doc = chuletaDoc(J, s, imgs, ks[ki]); if(doc.getNumberOfPages() <= 2 && doc.__obsOk) break; }
   return doc.output('arraybuffer');
 }
+/* Colores del club para los PDF: 0 = el oscuro (azul en el Cimadevilla), 1 = el de acento (dorado) */
+function pdfColor(i){
+  var c = getComputedStyle(document.documentElement).getPropertyValue(i ? '--gold' : '--navy').trim() || (i ? '#C9A227' : '#0E1B3D');
+  var n = parseInt(c.replace('#', ''), 16); return isNaN(n) ? (i ? [201, 162, 39] : [14, 27, 61]) : [(n>>16)&255, (n>>8)&255, n&255];
+}
 function chuletaDoc(J, s, imgs, k){
   var doc = new J({unit:'mm', format:'a4'});
-  var t = team(s.equipo), M = 12, W = 210, y = 0, NAVY = [14, 27, 61], GOLD = [201, 162, 39], MUT = [74, 86, 118];
+  var t = team(s.equipo), M = 12, W = 210, y = 0, NAVY = pdfColor(0), GOLD = pdfColor(1), MUT = [74, 86, 118];
   function font(sz, st, col){ doc.setFont('helvetica', st || 'normal'); doc.setFontSize(sz * (sz >= 12 ? 1 : k)); doc.setTextColor.apply(doc, col || [20, 24, 40]); }
   function lh(sz){ return sz * k * 0.42; }
   function newPage(){ doc.addPage(); y = 14; }
@@ -856,7 +861,7 @@ function chuletaDoc(J, s, imgs, k){
   font(9.5, 'normal', [225, 228, 236]);
   doc.text(pdfTxt([t.hora ? t.hora.replace('-', ' a ') : '', t.lugar, TIPOS[s.tipo || 'media'], s.tareas.reduce(function(a, x){ return a + (+x.dur || 0); }, 0) + ' minutos'].filter(Boolean).join('  ·  ')), M, 17.5);
   doc.text(pdfTxt('Mesociclo ' + s.meso + ' · ' + PR[s.pr] + (s.prTarea && s.prTarea !== s.pr ? ' (tarea principal: ' + PR[s.prTarea] + ')' : '')), M, 22.5);
-  font(8, 'bold', GOLD); doc.text('CIMADEVILLA CF', W - M, 11, {align:'right'});
+  font(8, 'bold', GOLD); doc.text(pdfTxt((S.clubName || '').toUpperCase()), W - M, 11, {align:'right'});
   y = 33;
   // objetivos y asistencia
   var col = (W - 2 * M - 6) / 2, y0 = y, yA, yB;
@@ -916,7 +921,7 @@ function chuletaDoc(J, s, imgs, k){
     y += hh + 2;
   }
   var n = doc.getNumberOfPages();
-  for(var p = 1; p <= n; p++){ doc.setPage(p); font(7.5, 'normal', MUT); doc.text(pdfTxt('Cimadevilla CF · Sesiones · ' + t.n + ' · ' + fdate(s.fecha, 'short')), M, 292); doc.text(p + ' / ' + n, W - M, 292, {align:'right'}); }
+  for(var p = 1; p <= n; p++){ doc.setPage(p); font(7.5, 'normal', MUT); doc.text(pdfTxt((S.clubName || 'Metodix') + ' · Sesiones · ' + t.n + ' · ' + fdate(s.fecha, 'short')), M, 292); doc.text(p + ' / ' + n, W - M, 292, {align:'right'}); }
   return doc;
 }
 
@@ -2685,7 +2690,7 @@ app.addEventListener('click', async function(ev){
     case 'fs': S.view.fs = b.dataset.e; stay(); break;
     case 'fm': S.view.fm = b.dataset.e; stay(); break;
     case 'export':
-      try{ await S.dl.save({filename:'sesiones-cimadevilla-'+today()+'.json', data:JSON.stringify({sesiones:Object.keys(S.sessions).map(function(id){ return Object.assign({id:id}, clean(S.sessions[id])); }), plantillas:TEAMS.reduce(function(o, t){ o[t.id] = plantilla(t.id); return o; }, {})}, null, 2)}); }
+      try{ await S.dl.save({filename:'sesiones-'+String(S.clubName || 'metodix').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')+'-'+today()+'.json', data:JSON.stringify({sesiones:Object.keys(S.sessions).map(function(id){ return Object.assign({id:id}, clean(S.sessions[id])); }), plantillas:TEAMS.reduce(function(o, t){ o[t.id] = plantilla(t.id); return o; }, {})}, null, 2)}); }
       catch(e){ if(!(e && e.code === 'declined')) toast('No se ha podido descargar.'); }
       break;
   }
