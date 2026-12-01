@@ -1981,6 +1981,8 @@ function temporadaDe(f){ if(!f) return ''; var y = +f.slice(0, 4), m = +f.slice(
 function rivalKey(n){ return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
 function puedeFicha(tid){ return !!SB && !S.readOnly && ME.teams.indexOf(tid) >= 0; }
 function fichaDe(pid){ return S.fichas[pid] || null; }
+/* Datos del partido: el documento del calendario o, si no se puede leer, la copia guardada en la ficha */
+function partidoDe(pid){ var p = S.partidos[pid]; if(p) return p; var f = S.fichas[pid]; return f && f.data && f.data.partido ? Object.assign({id: pid, equipo: f.equipo}, f.data.partido) : null; }
 function rivalesEquipo(tid){
   var vistos = {}, out = [];
   partidosDe(tid).slice().reverse().forEach(function(p){ var k = rivalKey(p.rival); if(k && !vistos[k]){ vistos[k] = 1; out.push(p.rival.trim()); } });
@@ -2082,7 +2084,7 @@ function leerFicha(){
   S.view.apunte = v('fd-apuntes');
 }
 function vPartido(){
-  var p0 = S.partidos[S.view.id]; if(!p0) return vHome();
+  var p0 = partidoDe(S.view.id); if(!p0) return vHome();
   var t = team(p0.equipo), fx = fichaDe(p0.id);
   var edita = puedeFicha(p0.equipo) && !(fx && fx.estado === 'cerrada' && !S.view.reabrir);
   if(!edita) return vFichaLectura(p0, fx, puedeFicha(p0.equipo));
@@ -2164,7 +2166,7 @@ function notasHtml(f){
 }
 /* Pantalla 2: resumen de la ida arriba de la ficha de vuelta */
 function vResumenIda(ida){
-  var pi = S.partidos[ida.partido_id] || {}, f = ida.data || {};
+  var pi = partidoDe(ida.partido_id) || {}, f = ida.data || {};
   var cambiosR = (f.cambios || []).filter(function(c){ return c.eq === 'rival'; });
   var h = '<section class="card fp-ida"><span class="fp-eyebrow">Ya jugasteis contra este rival</span><h3 class="fp-h3">Ida' + (pi.jornada ? ' · Jornada ' + esc(pi.jornada) : '') + (resTxt(pi) ? ' · ' + esc(vsTxt(pi)) + ' ' + esc(resTxt(pi)) : '') + '</h3>';
   h += '<div class="fp-ida-g"><div><h4 class="fp-h4">Sistemas del rival</h4><p>Empezaron en <b>' + esc(f.sisRival || '—') + '</b>.' + cambiosR.map(function(c){ return ' Min. ' + esc(c.min || '?') + (c.marcador ? ', con ' + esc(c.marcador) : '') + ': pasaron a <b>' + esc(c.a || '?') + '</b>' + (c.motivo ? ' (' + esc(c.motivo) + ')' : '') + '.'; }).join('') + '</p></div>';
@@ -2207,12 +2209,12 @@ function vFichaLectura(p, fx, esMio){
 /* ---------- Coordinación: todas las fichas del club ---------- */
 function vFichasCoord(){
   if(!SB || !ME.owner) return '';
-  var l = Object.keys(S.fichas).map(function(k){ return S.fichas[k]; }).filter(function(f){ return S.partidos[f.partido_id]; })
+  var l = Object.keys(S.fichas).map(function(k){ return S.fichas[k]; }).filter(function(f){ return partidoDe(f.partido_id); })
     .sort(function(a, b){ return (b.fecha || '').localeCompare(a.fecha || ''); });
   var h = '<div class="section-h"><h2>Fichas de partido</h2><span>' + l.length + '</span></div>';
   if(S.fichasErr) return h + '<p class="banner">Falta aplicar <b>fichas-partido.sql</b> en la base de datos.</p>';
   if(!l.length) return h + '<p class="note">Todavía no hay fichas. Las rellenan los entrenadores desde «Partidos» en su equipo.</p>';
-  return h + '<ul class="list">' + l.slice(0, S.view.fichasTodas ? 500 : 6).map(function(f){ var p = S.partidos[f.partido_id], t = team(f.equipo);
+  return h + '<ul class="list">' + l.slice(0, S.view.fichasTodas ? 500 : 6).map(function(f){ var p = partidoDe(f.partido_id), t = team(f.equipo);
     return '<li><button type="button" class="item" data-pt="abrir" data-id="' + esc(p.id) + '"><span class="date partido-d">' + fdate(p.fecha, 'day') + '<small>' + fdate(p.fecha, 'mon') + '</small></span><span><span class="iname">' + esc((t ? t.n + ' · ' : '') + vsTxt(p)) + '</span><span class="isub">' + esc(f.autor_nombre || '') + '</span><span class="tags">' + resPill(p) + estadoFichaPill(p) + '</span></span><span aria-hidden="true">›</span></button></li>';
   }).join('') + '</ul>' + (l.length > 6 && !S.view.fichasTodas ? '<button type="button" class="btn small ghost" data-fp="todas">Ver las ' + l.length + ' fichas</button>' : '');
 }
@@ -2262,6 +2264,7 @@ document.addEventListener('click', async function(e){
       await S.db.doc('partidos/' + p.id).set(pd);
       S.partidos[p.id] = Object.assign({id: p.id}, pd);
       var cerrar = a === 'cerrar' || (prev && prev.estado === 'cerrada');
+      f2.partido = {rival: pd.rival, fecha: pd.fecha, hora: pd.hora || '', campo: pd.campo || '', tipo: pd.tipo || 'Liga', local: !!pd.local, jornada: pd.jornada || '', gf: pd.gf == null ? null : pd.gf, gc: pd.gc == null ? null : pd.gc};
       var fila = {club_id: CUENTA.club_id, partido_id: p.id, equipo: p.equipo, rival: rivalKey(p.rival), temporada: temporadaDe(p.fecha), fecha: p.fecha, data: f2,
         estado: cerrar ? 'cerrada' : 'borrador', autor: (prev && prev.autor) || ME.uid, autor_nombre: (prev && prev.autor_nombre) || (CUENTA.nombre || ''),
         cerrada_en: cerrar ? ((prev && prev.cerrada_en && a !== 'cerrar') ? prev.cerrada_en : new Date().toISOString()) : null, actualizado: new Date().toISOString()};
@@ -2291,7 +2294,7 @@ function fichaDelEnlace(){ var m = /#ficha=([0-9a-f-]{36})\/([^&]+)/i.exec(locat
 function abreFichaEnlace(){
   var l = fichaDelEnlace(); if(!l || !CUENTA || l.club !== CUENTA.club_id) return;
   history.replaceState(null, '', location.pathname + location.search);
-  if(S.partidos[l.partido]) go({name: 'partido', id: l.partido});
+  if(partidoDe(l.partido)) go({name: 'partido', id: l.partido});
   else toast('No encuentro esa ficha en este club.');
 }
 
