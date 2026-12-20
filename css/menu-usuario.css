@@ -1,0 +1,12 @@
+/* ===== Menú de usuario ===== */
+.um-av{width:40px;height:40px;border-radius:50%;border:2px solid var(--sky);background:var(--green);color:var(--on-green);font:700 15px/1 var(--display);letter-spacing:.5px;display:inline-grid;place-items:center;padding:0;vertical-align:middle}
+.um-av.big{width:48px;height:48px;font-size:18px;flex:none}
+.um-back{position:fixed;inset:0;z-index:70;background:rgba(14,27,61,.25)}
+.um-panel{position:fixed;top:12px;right:12px;z-index:71;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(14,27,61,.25);padding:6px 16px}
+.um-sec{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.um-sec:last-child{border-bottom:0}
+.um-h{font:700 13px/1 var(--display);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.um-club{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:transparent;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.um-club.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.um-club img,.um-sw{width:34px;height:34px;border-radius:8px;object-fit:contain;flex:none}
+.um-panel input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}

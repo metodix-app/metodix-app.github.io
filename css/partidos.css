@@ -1,0 +1,16 @@
+/* ===== Partidos ===== */
+
+:root{--diag-marco:#E3E8EC;--lg-1:#0E1B3D;--lg-2:#C9A227}
+body.oscuro{--diag-marco:#B9C2CC}
+.diag .legend,.legend-bank{background:#fff;color:var(--lg-1);border:1.5px solid var(--lg-1);border-top:5px solid var(--lg-2);border-radius:10px;padding:10px 12px}
+.diag .legend svg [stroke="#fff"],.legend-bank svg [stroke="#fff"]{stroke:#0E1B3D}
+.diag .legend svg [fill="#fff"],.legend-bank svg [fill="#fff"]{fill:#0E1B3D}
+.diag .legend svg [stroke="#F2C14E"],.legend-bank svg [stroke="#F2C14E"]{stroke:#B8860B}
+.diag .legend svg [fill="#F2C14E"],.legend-bank svg [fill="#F2C14E"]{fill:#B8860B}
+.diag .legend svg circle[fill="#fff"],.legend-bank svg circle[fill="#fff"]{fill:#fff}
+body.oscuro .diag .legend,body.oscuro .legend-bank{background:var(--lg-1);color:#fff;border:2px solid var(--lg-2)}
+body.oscuro .diag .legend svg [stroke="#fff"],body.oscuro .legend-bank svg [stroke="#fff"]{stroke:#fff}
+body.oscuro .diag .legend svg [fill="#fff"],body.oscuro .legend-bank svg [fill="#fff"]{fill:#fff}
+body.oscuro .diag .legend svg [stroke="#F2C14E"],body.oscuro .legend-bank svg [stroke="#F2C14E"]{stroke:#F2C14E}
+body.oscuro .diag .legend svg [fill="#F2C14E"],body.oscuro .legend-bank svg [fill="#F2C14E"]{fill:#F2C14E}
+.diag .legend .med{opacity:.8}

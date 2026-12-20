@@ -8,12 +8,60 @@ Plataforma de metodología para clubes de fútbol formativo: banco de tareas con
 
 | Pieza | Dónde | Qué hace |
 | --- | --- | --- |
-| `index.html` | este repositorio | Toda la aplicación (diseño y lógica) en un solo archivo |
+| `index.html` | este repositorio | Esqueleto de la página: carga los estilos y el código en orden |
+| `css/` | este repositorio | Estilos, separados por apartados |
+| `js/` | este repositorio | Código de la aplicación, separado por apartados |
+| `herramientas/juntar.mjs` | este repositorio | Junta todo en un solo archivo HTML (versión de antes) |
 | Imágenes de ejercicios | Supabase Storage (privado, por club) | Diagramas de las tareas |
 | Supabase | supabase.com (proyecto Metodix) | Usuarios, clubes, banco de ejercicios, configuración y datos guardados |
 | `supabase/esquema.sql` | este repositorio | Tablas básicas y reglas de permisos |
 | `supabase/multiclub.sql` | este repositorio | Administradores, banco de ejercicios, configuración general y alta de clubes |
 | `supabase/datos/` | este repositorio | Configuración general y programación del Cimadevilla (copia de referencia) |
+
+## Estructura de carpetas
+
+```
+index.html                 esqueleto: cabecera, estilos y scripts (en este orden)
+css/
+  base.css                 variables, tipografía, tarjetas, botones…
+  temas.css                tema Metodix y colores de cada club
+  menu-usuario.css         menú de usuario
+  modo-oscuro.css          modo oscuro
+  partidos.css             partidos
+  ficha-partido.css        ficha de partido
+js/
+  datos/                   club.js (etapas, principios, reglas), banco.js
+  utilidades/              utilidades.js, diagramas.js
+  sesiones/                borradores.js, chuleta-pdf.js, plantillas-asistencia.js
+  nucleo/                  estado.js (estado y guardado), init.js (arranque)
+  supabase/                conexion.js, acceso.js, altas.js, propuestas.js, multiclub.js
+  admin/                   panel-admin.js
+  usuario/                 menu-usuario.js
+  partidos/                calendario.js, ficha.js, pdf-fichas.js
+  coordinacion/            baja-entrenador.js
+  evaluacion/              evaluacion.js
+  vistas/                  vistas.js (pantallas), acciones.js (botones y formularios)
+  arrancar.js              pone en marcha la aplicación (va siempre el último)
+herramientas/juntar.mjs    genera dist/metodix-un-archivo.html
+supabase/                  SQL, datos de referencia y funciones del servidor
+```
+
+Reglas para no romper nada:
+
+- **El orden importa.** Los scripts se cargan uno detrás de otro, en el orden de `index.html`. Un archivo puede usar funciones de otro dentro de funciones o de eventos, pero el código que se ejecuta al cargar solo puede usar lo que ya se ha cargado antes. Los estilos también van en orden: los de abajo pisan a los de arriba.
+- **Cada archivo empieza por `'use strict';`.** Todas las funciones son globales: no repitas nombres entre archivos.
+- **Sin `onclick=` en el HTML.** Los botones se gestionan con `addEventListener` (así funciona también la versión en un solo archivo).
+- **Archivo nuevo:** añádelo a `index.html` en su sitio. `herramientas/juntar.mjs` lo recoge solo.
+
+### Versión en un solo archivo
+
+Para usar Metodix como antes (todo en un HTML, por ejemplo como artefacto dentro de Claude):
+
+```
+node herramientas/juntar.mjs
+```
+
+Crea `dist/metodix-un-archivo.html` (esa carpeta no se sube al repositorio). También lo genera GitHub cada vez que cambia `main`: en **Actions → Metodix en un solo archivo**, abre la última ejecución y descárgalo en **Artifacts**.
 
 ## Roles
 
