@@ -1,25 +1,7 @@
 /* ===== Tema Metodix: neutros + verde + celeste, manteniendo marino y dorado como acentos ===== */
-:root {
-  --green: #2f8a5b;
-  --green-deep: #1f6b44;
-  --green-soft: #e2f2e9;
-  --sky: #4ba3d3;
-  --sky-deep: #2a7fae;
-  --sky-soft: #e3f2fa;
-  --bg: #eff4f2;
-  --surface: #ffffff;
-  --muted: #566579;
-  --line: #d5e0dc;
-  --seg: #dce6e2;
-  --silver-soft: #f2f7f5;
-  --metal: linear-gradient(115deg, #e3f2fa 0%, #eaf5ef 55%, #f4f8f6 100%);
-  --ok: #2f8a5b;
-  --ok-soft: #e2f2e9;
-  --shadow: 0 1px 2px rgba(14, 27, 61, 0.05), 0 4px 14px rgba(14, 27, 61, 0.06);
-}
 
 body {
-  background: linear-gradient(180deg, #f4f8f6 0%, var(--bg) 320px);
+  background: linear-gradient(180deg, var(--c-verde-96) 0%, var(--bg) 320px);
 }
 
 :focus-visible {
@@ -43,12 +25,12 @@ body {
 }
 
 .roles {
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--c-blanco-a75);
   backdrop-filter: blur(6px);
 }
 
 .chip {
-  background: #fff;
+  background: var(--c-blanco);
   transition:
     background 0.15s,
     border-color 0.15s,
@@ -62,8 +44,8 @@ body {
   &[aria-pressed="true"] {
     background: var(--green);
     border-color: var(--green);
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(47, 138, 91, 0.25);
+    color: var(--c-blanco);
+    box-shadow: 0 2px 8px var(--c-verde-36-a25);
   }
 }
 
@@ -79,25 +61,25 @@ body {
     bottom: -2px;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--green), var(--sky) 55%, rgba(75, 163, 211, 0));
+    background: linear-gradient(90deg, var(--green), var(--sky) 55%, var(--c-azul-56-a00));
   }
 }
 
 .btn {
   background: var(--green);
   border-color: var(--green);
-  color: #fff;
+  color: var(--c-blanco);
   transition:
     filter 0.15s,
     box-shadow 0.15s;
 
   &:hover:not(:disabled) {
     filter: brightness(1.06);
-    box-shadow: 0 2px 8px rgba(47, 138, 91, 0.22);
+    box-shadow: 0 2px 8px var(--c-verde-36-a22);
   }
 
   &.ghost {
-    background: #fff;
+    background: var(--c-blanco);
     border-color: var(--line);
     color: var(--ink);
   }
@@ -115,9 +97,9 @@ body {
   }
 
   &:disabled {
-    background: #a9b6b1;
-    border-color: #a9b6b1;
-    color: #fff;
+    background: var(--c-gris-69);
+    border-color: var(--c-gris-69);
+    color: var(--c-blanco);
     opacity: 1;
   }
 }
@@ -143,10 +125,10 @@ body {
 }
 
 .date {
-  background: linear-gradient(160deg, var(--navy) 0%, #1d3a66 100%);
+  background: linear-gradient(160deg, var(--navy) 0%, var(--c-azul-26) 100%);
 
   small {
-    color: #9ad3f0;
+    color: var(--c-azul-77);
   }
 }
 
@@ -154,13 +136,13 @@ body {
   background: var(--silver-soft);
 
   &.gold {
-    background: #f6edcc;
+    background: var(--c-amarillo-88);
   }
 }
 
 .subbar {
   border-bottom: 0;
-  box-shadow: 0 2px 10px rgba(14, 27, 61, 0.06);
+  box-shadow: 0 2px 10px var(--c-azul-15-a06);
 
   &::after {
     content: "";
@@ -173,7 +155,7 @@ body {
   }
 
   button:hover {
-    background: rgba(75, 163, 211, 0.12);
+    background: var(--c-azul-56-a12);
   }
 }
 
@@ -187,7 +169,7 @@ body {
 }
 
 .thead {
-  background: linear-gradient(90deg, var(--sky-soft) 0%, #f2f8f5 100%);
+  background: linear-gradient(90deg, var(--sky-soft) 0%, var(--c-verde-96-2) 100%);
 }
 
 .tslot {
@@ -207,23 +189,23 @@ body {
 }
 
 .val {
-  background: #f6faf8;
+  background: var(--c-verde-97);
 }
 
 .vbtn[aria-pressed="true"] {
   background: var(--green);
   border-color: var(--green);
-  color: #fff;
+  color: var(--c-blanco);
 }
 
 .footbar {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--c-blanco-a92);
   backdrop-filter: blur(6px);
-  box-shadow: 0 -2px 12px rgba(14, 27, 61, 0.06);
+  box-shadow: 0 -2px 12px var(--c-azul-15-a06);
 }
 
 th {
-  background: linear-gradient(180deg, var(--sky-soft), #eaf4f8);
+  background: linear-gradient(180deg, var(--sky-soft), var(--c-azul-95));
 }
 
 .days input {
@@ -243,10 +225,6 @@ th {
 }
 
 /* ===== Temas: Metodix (general) y colores de cada club ===== */
-:root {
-  --stripe: linear-gradient(90deg, var(--green) 0%, var(--sky) 60%, var(--gold) 100%);
-  --on-green: #fff;
-}
 
 .band::after,
 .subbar::after {
@@ -270,10 +248,15 @@ th {
 }
 
 body.brand {
-  background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+  background: linear-gradient(180deg, var(--c-azul-97) 0%, var(--c-azul-95-2) 100%);
 
   .band {
-    background: linear-gradient(115deg, #eaf5fc 0%, #fffbea 55%, #f8eef0 100%);
+    background: linear-gradient(
+      115deg,
+      var(--c-azul-95-3) 0%,
+      var(--c-amarillo-96) 55%,
+      var(--c-rojo-95-2) 100%
+    );
   }
 
   .band h1 {
@@ -282,7 +265,7 @@ body.brand {
   }
 
   .band h1 .mx-a {
-    color: #2b86c2;
+    color: var(--c-azul-46);
   }
 
   .band h1 .mx-b {
@@ -290,7 +273,7 @@ body.brand {
   }
 
   .banner {
-    background: #f3f6fb;
+    background: var(--c-azul-97-2);
     border-left-color: var(--sky);
   }
 }
@@ -335,7 +318,7 @@ body.brand {
     align-items: center;
     gap: 12px;
     text-align: left;
-    background: #fff;
+    background: var(--c-blanco);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 10px 12px;
@@ -687,7 +670,7 @@ body.brand {
   .na {
     flex: none;
     border: 1.5px solid var(--line);
-    background: #fff;
+    background: var(--c-blanco);
     border-radius: 999px;
     padding: 8px 12px;
     font: 600 14px/1 var(--display);
@@ -776,7 +759,7 @@ body.brand {
 
   .evt tbody td:last-child,
   .evt tfoot td:last-child {
-    background: rgba(201, 162, 39, 0.3);
+    background: var(--c-amarillo-47-a30);
   }
 
   .evt tfoot td {

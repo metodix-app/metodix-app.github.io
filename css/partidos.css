@@ -1,18 +1,8 @@
 /* ===== Partidos ===== */
 
-:root {
-  --diag-marco: #e3e8ec;
-  --lg-1: #0e1b3d;
-  --lg-2: #c9a227;
-}
-
-body.oscuro {
-  --diag-marco: #b9c2cc;
-}
-
 .diag .legend,
 .legend-bank {
-  background: #fff;
+  background: var(--c-blanco);
   color: var(--lg-1);
   border: 1.5px solid var(--lg-1);
   border-top: 5px solid var(--lg-2);
@@ -22,55 +12,55 @@ body.oscuro {
 
 .diag .legend svg [stroke="#fff"],
 .legend-bank svg [stroke="#fff"] {
-  stroke: #0e1b3d;
+  stroke: var(--c-azul-15);
 }
 
 .diag .legend svg [fill="#fff"],
 .legend-bank svg [fill="#fff"] {
-  fill: #0e1b3d;
+  fill: var(--c-azul-15);
 }
 
 .diag .legend svg [stroke="#F2C14E"],
 .legend-bank svg [stroke="#F2C14E"] {
-  stroke: #b8860b;
+  stroke: var(--c-naranja-38);
 }
 
 .diag .legend svg [fill="#F2C14E"],
 .legend-bank svg [fill="#F2C14E"] {
-  fill: #b8860b;
+  fill: var(--c-naranja-38);
 }
 
 .diag .legend svg circle[fill="#fff"],
 .legend-bank svg circle[fill="#fff"] {
-  fill: #fff;
+  fill: var(--c-blanco);
 }
 
 body.oscuro {
   .diag .legend,
   .legend-bank {
     background: var(--lg-1);
-    color: #fff;
+    color: var(--c-blanco);
     border: 2px solid var(--lg-2);
   }
 
   .diag .legend svg [stroke="#fff"],
   .legend-bank svg [stroke="#fff"] {
-    stroke: #fff;
+    stroke: var(--c-blanco);
   }
 
   .diag .legend svg [fill="#fff"],
   .legend-bank svg [fill="#fff"] {
-    fill: #fff;
+    fill: var(--c-blanco);
   }
 
   .diag .legend svg [stroke="#F2C14E"],
   .legend-bank svg [stroke="#F2C14E"] {
-    stroke: #f2c14e;
+    stroke: var(--c-naranja-63);
   }
 
   .diag .legend svg [fill="#F2C14E"],
   .legend-bank svg [fill="#F2C14E"] {
-    fill: #f2c14e;
+    fill: var(--c-naranja-63);
   }
 }
 

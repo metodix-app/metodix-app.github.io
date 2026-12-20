@@ -1,30 +1,6 @@
 /* Plan: mismo mundo visual del club (azul marino, dorado, plata) en claro fijo.
    Layout: banda metálica arriba, selector de rol, columna central que pasa a dos en iPad horizontal. */
 :root {
-  --navy: #0e1b3d;
-  --gold: #c9a227;
-  --gold-deep: #9c7a12;
-  --gold-soft: #f3e7be;
-  --on-gold: #0e1b3d;
-  --date-dk-1: #2c5c9a;
-  --date-dk-2: #4a86d0;
-  --date-dk-sm: #ffe08a;
-  --bg: #e7e9ed;
-  --surface: #f8f9fb;
-  --ink: #0e1b3d;
-  --muted: #4a5676;
-  --line: #c2c7d0;
-  --seg: #d2d6dd;
-  --silver-soft: #eceef2;
-  --metal: linear-gradient(180deg, #f2f4f6 0%, #cbd0d7 100%);
-  --ok: #2e6b3a;
-  --ok-soft: #ddebdf;
-  --amber: #a86a06;
-  --amber-soft: #f6ebd2;
-  --red: #b3261e;
-  --red-soft: #f7dedb;
-  --pitch: #3e7a4d;
-  --pitch-line: rgba(255, 255, 255, 0.85);
   --display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
@@ -143,7 +119,7 @@ p {
   &.coord[aria-pressed="true"] {
     background: var(--navy);
     border-color: var(--navy);
-    color: #fff;
+    color: var(--c-blanco);
   }
 }
 
@@ -192,7 +168,7 @@ main {
   &.navy {
     background: var(--navy);
     border-color: var(--navy);
-    color: #fff;
+    color: var(--c-blanco);
   }
 
   &.danger {
@@ -268,7 +244,7 @@ main {
 
 .date {
   background: var(--navy);
-  color: #fff;
+  color: var(--c-blanco);
   border-radius: 9px;
   min-width: 62px;
   padding: 6px 6px 5px;
@@ -476,7 +452,7 @@ main {
   gap: 10px;
   margin-top: 6px;
   font-size: 12.5px;
-  color: #e6eee8;
+  color: var(--c-verde-92);
 
   span {
     display: inline-flex;
@@ -533,21 +509,21 @@ main {
     width: 18px;
     height: 0;
     border-radius: 0;
-    border-top: 2px solid #fff;
+    border-top: 2px solid var(--c-blanco);
   }
 
   i.ld {
     width: 18px;
     height: 0;
     border-radius: 0;
-    border-top: 2px dashed #fff;
+    border-top: 2px dashed var(--c-blanco);
   }
 
   i.lc {
     width: 18px;
     height: 0;
     border-radius: 0;
-    border-top: 2px dotted #f2c14e;
+    border-top: 2px dotted var(--c-naranja-63);
   }
 }
 
@@ -625,7 +601,7 @@ main {
     padding: 9px 11px;
     border: 1.5px solid var(--line);
     border-radius: 10px;
-    background: #fff;
+    background: var(--c-blanco);
     font-size: 16px;
   }
 
@@ -651,7 +627,7 @@ main {
   display: grid;
   gap: 6px;
   text-align: left;
-  background: #fff;
+  background: var(--c-blanco);
   border: 1.5px solid var(--line);
   border-radius: 12px;
   padding: 10px;
@@ -692,20 +668,20 @@ main {
   align-items: flex-start;
   gap: 2px;
   text-align: left;
-  border: 1.5px solid var(--line, #ccd);
+  border: 1.5px solid var(--line, var(--c-azul-83));
   border-radius: 10px;
   padding: 8px 10px;
-  background: #fff;
+  background: var(--c-blanco);
   min-height: 48px;
 
   select {
     width: 100%;
     min-height: 40px;
     margin-top: 4px;
-    border: 1px solid var(--line, #ccd);
+    border: 1px solid var(--line, var(--c-azul-83));
     border-radius: 8px;
     padding: 4px 8px;
-    background: #fff;
+    background: var(--c-blanco);
     font: inherit;
   }
 }
@@ -728,18 +704,18 @@ main {
     font: 600 12px/1 var(--display);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #2e7d46;
+    color: var(--c-verde-34);
   }
 
   &.f {
-    background: #fbebeb;
-    border-color: #b3261e;
+    background: var(--c-rojo-95);
+    border-color: var(--c-rojo-41);
   }
 }
 
 .asb.f {
   small {
-    color: #b3261e;
+    color: var(--c-rojo-41);
   }
 
   span {
@@ -748,11 +724,11 @@ main {
 }
 
 .asb.j {
-  background: #f9eeda;
-  border-color: #c9a227;
+  background: var(--c-naranja-92);
+  border-color: var(--c-amarillo-47);
 
   small {
-    color: #8a6d0b;
+    color: var(--c-amarillo-29);
   }
 
   span {
@@ -768,7 +744,7 @@ main {
 }
 
 .plan {
-  border-top: 1px dashed var(--line, #ccd);
+  border-top: 1px dashed var(--line, var(--c-azul-83));
   padding-top: 8px;
   margin-top: 4px;
 
@@ -788,7 +764,7 @@ main {
 }
 
 .grp {
-  background: #f3f4f7;
+  background: var(--c-azul-96);
   border-radius: 8px;
   padding: 8px;
   font-size: 14px;
@@ -814,7 +790,7 @@ main {
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    border-bottom: 1px solid var(--line, #ccd);
+    border-bottom: 1px solid var(--line, var(--c-azul-83));
     padding: 6px 0;
   }
 }
@@ -824,11 +800,11 @@ main {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  background: #f3f4f7;
-  border: 1px dashed var(--line, #ccd);
+  background: var(--c-azul-96);
+  border: 1px dashed var(--line, var(--c-azul-83));
   border-radius: 10px;
   padding: 12px;
-  color: var(--muted, #4a5676);
+  color: var(--muted, var(--c-azul-38));
   font-size: 14px;
 }
 
@@ -838,10 +814,10 @@ main {
 }
 
 .diag.img {
-  background: #fff;
+  background: var(--c-blanco);
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--line, #dde);
+  border: 1px solid var(--line, var(--c-azul-90));
 
   img {
     display: block;
@@ -876,7 +852,7 @@ main {
   gap: 8px;
   padding: 12px 14px;
   border-top: 1px dashed var(--line);
-  background: #fbfbfc;
+  background: var(--c-azul-99);
 }
 
 .vbtns {
@@ -890,7 +866,7 @@ main {
   height: 48px;
   border-radius: 10px;
   border: 1.5px solid var(--line);
-  background: #fff;
+  background: var(--c-blanco);
   font: 700 22px/1 var(--display);
 
   &[aria-pressed="true"] {
@@ -900,7 +876,7 @@ main {
 
   &.lo[aria-pressed="true"] {
     background: var(--red);
-    color: #fff;
+    color: var(--c-blanco);
     border-color: var(--red);
   }
 }
@@ -983,7 +959,7 @@ tbody tr:nth-child(even) td {
     border-radius: 8px;
     padding: 6px 9px;
     font: 600 15px/1 var(--display);
-    background: #fff;
+    background: var(--c-blanco);
   }
 
   input {
@@ -1030,7 +1006,7 @@ tbody tr:nth-child(even) td {
   bottom: calc(90px + env(safe-area-inset-bottom, 0px));
   background: var(--surface);
   border: 2px solid var(--gold);
-  box-shadow: 0 6px 18px rgba(14, 27, 61, 0.18);
+  box-shadow: 0 6px 18px var(--c-azul-15-a18);
   padding: 10px 16px;
   border-radius: 10px;
   font-size: 15px;

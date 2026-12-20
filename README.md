@@ -23,7 +23,8 @@ Plataforma de metodología para clubes de fútbol formativo: banco de tareas con
 ```
 index.html                 esqueleto: cabecera, estilos y scripts (en este orden)
 css/
-  base.css                 variables, tipografía, tarjetas, botones…
+  colores.css              todos los colores: paleta, tema claro y modo oscuro (se carga primero)
+  base.css                 tipografía, tarjetas, botones…
   temas.css                tema Metodix y colores de cada club
   menu-usuario.css         menú de usuario
   modo-oscuro.css          modo oscuro
