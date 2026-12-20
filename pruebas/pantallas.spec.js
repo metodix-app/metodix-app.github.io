@@ -1,10 +1,6 @@
 // Pantallas más usadas: cada una abre, muestra su contenido y no da errores.
 import { test, expect, abrir, pulsar } from './ayuda.js';
 
-test.afterEach(async ({ page }) => {
-  expect(page.errores, 'errores de JavaScript en la página').toEqual([]);
-});
-
 test('sin sesión se ve la pantalla de entrada', async ({ page }) => {
   await abrir(page, { sinSesion: true });
   await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible();

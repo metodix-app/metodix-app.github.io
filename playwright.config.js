@@ -9,7 +9,7 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:8810', ...navegador },
   webServer: { command: 'node pruebas/servidor.mjs', url: 'http://localhost:8810', reuseExistingServer: true },
   projects: [
-    { name: 'movil', testMatch: /pantallas\.spec\.js/, use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
-    { name: 'escritorio', testMatch: /pantallas\.spec\.js/, use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'movil', use: { viewport: { width: 390, height: 844 }, hasTouch: true } },
+    { name: 'escritorio', use: { viewport: { width: 1280, height: 800 } } },
   ],
 });
