@@ -12,5 +12,4 @@ Cuando se haga una, se borra de esta lista en la misma PR.
 
 ## Pruebas
 - [ ] Ampliar las pruebas automáticas a más pantallas (ficha de partido, evaluación, panel de administración).
-- [ ] Revisar los avisos de accesibilidad (axe) cuando haya tiempo. Son una recomendación, no bloquean: los colores de los clubes no se eligieron pensando en el contraste.
 - [ ] Pruebas de permisos en Supabase: un usuario del club A no puede leer datos del club B.
