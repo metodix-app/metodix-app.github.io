@@ -26,6 +26,7 @@ Metodix es la plataforma de metodología y sesiones de fútbol formativo de Carl
 
 ## Comprobaciones antes de dar algo por terminado
 1. Sintaxis del JavaScript de los archivos de `js/` sin errores, y `node herramientas/juntar.mjs` funciona.
+   También `npm run lint:css` y `npm test` sin errores (GitHub los pasa solo en cada PR).
 2. Prueba en local con datos inventados de las pantallas tocadas (claro y oscuro, móvil y escritorio).
 3. Si hay SQL nuevo: aplicado en Supabase y comprobado con una consulta.
 4. Capturas para Carlos y PR abierta con explicación sencilla.

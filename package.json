@@ -1,0 +1,14 @@
+{
+  "name": "metodix",
+  "private": true,
+  "description": "Herramientas de desarrollo de Metodix (la web no las necesita para funcionar)",
+  "scripts": {
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "test": "playwright test",
+    "juntar": "node herramientas/juntar.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "stylelint": "^18.2.0"
+  }
+}

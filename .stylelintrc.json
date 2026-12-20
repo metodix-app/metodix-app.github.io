@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "color-no-invalid-hex": true,
+    "property-no-unknown": true,
+    "unit-no-unknown": true,
+    "function-calc-no-unspaced-operator": true,
+    "string-no-newline": true,
+    "custom-property-no-missing-var-function": true,
+    "declaration-block-no-duplicate-properties": [true, { "ignore": ["consecutive-duplicates-with-different-values"] }],
+    "block-no-empty": true,
+    "no-invalid-double-slash-comments": true,
+    "color-no-hex": [true, { "message": "Los colores van en css/colores.css: usa var(--nombre)" }],
+    "color-named": ["never", { "message": "Los colores van en css/colores.css: usa var(--nombre)" }],
+    "function-disallowed-list": [["rgb", "rgba", "hsl", "hsla"], { "message": "Los colores van en css/colores.css: usa var(--nombre)" }]
+  },
+  "overrides": [
+    {
+      "files": ["css/colores.css"],
+      "rules": { "color-no-hex": null, "color-named": null, "function-disallowed-list": null }
+    }
+  ]
+}
