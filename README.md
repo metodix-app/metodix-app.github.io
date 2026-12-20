@@ -97,3 +97,18 @@ Cada club guarda sus equipos y mesociclos en la base de datos (`config/club`). S
 ## Banco de ejercicios
 
 Está en la tabla `ejercicios` de Supabase: los que no tienen club son el banco común; los que tienen club solo los ve ese club. Las propuestas aprobadas las prepara Claude (formato del banco y diagrama) y quedan «preparadas para publicar» en el panel de administración hasta que se publican.
+
+## Pruebas
+
+Las pruebas son gratuitas y se pasan solas en GitHub en cada propuesta (PR). Para pasarlas en tu ordenador hace falta tener Node.js instalado:
+
+```
+npm install                          # solo la primera vez
+npx playwright install chromium      # solo la primera vez
+npm run lint:css                     # revisa el CSS
+npm test                             # pruebas de las pantallas
+```
+
+- **Revisión del CSS (stylelint):** busca errores y no deja escribir colores fuera de `css/colores.css`.
+- **Pruebas de pantallas (Playwright):** abren la app en móvil y en escritorio con un Supabase simulado (`pruebas/simulacion/`) y comprueban que las pantallas más usadas (entrada, inicio, Coordinación, equipo, sesión, partidos y modo oscuro) se abren, muestran su contenido y no dan errores. No usan capturas.
+- En el Supabase simulado solo hay **datos inventados**. Nunca pongas allí nombres, correos ni datos reales.
