@@ -23,6 +23,24 @@ Plataforma de metodología para clubes de fútbol formativo: banco de tareas con
 
 Los permisos los aplica la base de datos (Row Level Security), no la web. Los códigos de alta de cada club no están en este repositorio.
 
+### Cómo añadir un administrador
+
+Los correos de los administradores no se guardan en este repositorio, porque es público. Se añaden a mano en Supabase:
+
+1. Entra en el proyecto de Metodix en supabase.com.
+2. Ve a **Table Editor → admins → Insert → Insert row**.
+3. Escribe el correo en el campo `email` (el mismo con el que esa persona entra en Metodix) y pulsa **Save**.
+
+También se puede hacer desde **SQL Editor**, escribiendo el correo solo allí, sin guardarlo en ningún archivo:
+
+```sql
+insert into public.admins (email) values ('correo@ejemplo.com') on conflict do nothing;
+```
+
+Para quitar a un administrador, borra su fila en esa misma tabla.
+
+Importante: en **Authentication → Sign In / Providers** tiene que estar activado **Confirm email**. Así nadie puede registrarse con el correo de un administrador sin tener acceso a ese correo.
+
 ## Programación de cada club
 
 Cada club guarda sus equipos y mesociclos en la base de datos (`config/club`). Si un club no tiene mesociclos propios, usa la configuración general.

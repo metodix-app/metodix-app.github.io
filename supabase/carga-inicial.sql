@@ -1,6 +1,7 @@
 
 -- ---------- Administrador de Metodix ----------
-insert into public.admins (email) values ('carlsan4444@gmail.com') on conflict do nothing;
+-- El correo del administrador no se guarda en el repositorio (es público).
+-- Se añade a mano en Supabase: ver «Cómo añadir un administrador» en el README.
 
 -- ---------- Datos iniciales desde el repositorio ----------
 -- (se ejecutó una vez el 26/11/2026; el archivo del banco se quitó después del repositorio
