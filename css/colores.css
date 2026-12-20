@@ -1,0 +1,132 @@
+/* ===== Colores de Metodix =====
+   Todos los colores de la aplicación están aquí.
+   1. Paleta: colores fijos que usan las reglas de los demás archivos.
+   2. Tema claro (:root): colores con nombre de uso. Algunos los cambia el código según los colores del club.
+   3. Modo oscuro (body.oscuro): los mismos nombres con su valor en oscuro. */
+
+/* 1. Paleta */
+:root {
+  --c-amarillo-16: #3a3216;
+  --c-amarillo-29: #8a6d0b;
+  --c-amarillo-47: #c9a227;
+  --c-amarillo-47-a30: rgba(201, 162, 39, 0.3);
+  --c-amarillo-88: #f6edcc;
+  --c-amarillo-96: #fffbea;
+  --c-azul-08: #0b1220;
+  --c-azul-10: #0f1522;
+  --c-azul-11: #111827;
+  --c-azul-12: #141c2b;
+  --c-azul-14: #162033;
+  --c-azul-14-a92: rgba(24, 32, 47, 0.92);
+  --c-azul-15: #0e1b3d;
+  --c-azul-15-a06: rgba(14, 27, 61, 0.06);
+  --c-azul-15-a18: rgba(14, 27, 61, 0.18);
+  --c-azul-15-a25: rgba(14, 27, 61, 0.25);
+  --c-azul-16: #1b2536;
+  --c-azul-16-2: #1a2a3a;
+  --c-azul-17: #1f2838;
+  --c-azul-19: #1d2a44;
+  --c-azul-21: #243047;
+  --c-azul-23: #2e3646;
+  --c-azul-26: #1d3a66;
+  --c-azul-35: #46506a;
+  --c-azul-38: #4a5676;
+  --c-azul-46: #2b86c2;
+  --c-azul-56-a00: rgba(75, 163, 211, 0);
+  --c-azul-56-a12: rgba(75, 163, 211, 0.12);
+  --c-azul-77: #9ad3f0;
+  --c-azul-83: #ccd;
+  --c-azul-87: #d5dce8;
+  --c-azul-90: #dde;
+  --c-azul-95: #eaf4f8;
+  --c-azul-95-2: #eef2f7;
+  --c-azul-95-3: #eaf5fc;
+  --c-azul-96: #f3f4f7;
+  --c-azul-97: #f6f8fb;
+  --c-azul-97-2: #f3f6fb;
+  --c-azul-99: #fbfbfc;
+  --c-blanco: #fff;
+  --c-blanco-a75: rgba(255, 255, 255, 0.75);
+  --c-blanco-a92: rgba(255, 255, 255, 0.92);
+  --c-gris-69: #a9b6b1;
+  --c-naranja-17: #3c301a;
+  --c-naranja-34: #a86a06;
+  --c-naranja-38: #b8860b;
+  --c-naranja-63: #f2c14e;
+  --c-naranja-70: #ebc77a;
+  --c-naranja-71: #f2d27a;
+  --c-naranja-89: #f6ebd2;
+  --c-naranja-92: #f9eeda;
+  --c-rojo-18: #3e1f1d;
+  --c-rojo-41: #b3261e;
+  --c-rojo-79: #f2a9a2;
+  --c-rojo-91: #f7dedb;
+  --c-rojo-95: #fbebeb;
+  --c-rojo-95-2: #f8eef0;
+  --c-verde-17: #1e3b2a;
+  --c-verde-27: #1f6b3a;
+  --c-verde-34: #2e7d46;
+  --c-verde-36-a22: rgba(47, 138, 91, 0.22);
+  --c-verde-36-a25: rgba(47, 138, 91, 0.25);
+  --c-verde-73: #9bd8ae;
+  --c-verde-90: #ddf0e3;
+  --c-verde-92: #e6eee8;
+  --c-verde-96: #f4f8f6;
+  --c-verde-96-2: #f2f8f5;
+  --c-verde-97: #f6faf8;
+}
+
+/* 2. Tema claro */
+:root {
+  --navy: #0e1b3d;
+  --gold: #c9a227;
+  --gold-deep: #9c7a12;
+  --gold-soft: #f3e7be;
+  --on-gold: #0e1b3d;
+  --date-dk-1: #2c5c9a;
+  --date-dk-2: #4a86d0;
+  --date-dk-sm: #ffe08a;
+  --ink: #0e1b3d;
+  --amber: #a86a06;
+  --amber-soft: #f6ebd2;
+  --red: #b3261e;
+  --red-soft: #f7dedb;
+  --pitch: #3e7a4d;
+  --pitch-line: rgba(255, 255, 255, 0.85);
+  --green: #2f8a5b;
+  --green-deep: #1f6b44;
+  --green-soft: #e2f2e9;
+  --sky: #4ba3d3;
+  --sky-deep: #2a7fae;
+  --sky-soft: #e3f2fa;
+  --bg: #eff4f2;
+  --surface: #ffffff;
+  --muted: #566579;
+  --line: #d5e0dc;
+  --seg: #dce6e2;
+  --silver-soft: #f2f7f5;
+  --metal: linear-gradient(115deg, #e3f2fa 0%, #eaf5ef 55%, #f4f8f6 100%);
+  --ok: #2f8a5b;
+  --ok-soft: #e2f2e9;
+  --shadow: 0 1px 2px rgba(14, 27, 61, 0.05), 0 4px 14px rgba(14, 27, 61, 0.06);
+  --stripe: linear-gradient(90deg, var(--green) 0%, var(--sky) 60%, var(--gold) 100%);
+  --on-green: #fff;
+  --diag-marco: #e3e8ec;
+  --lg-1: #0e1b3d;
+  --lg-2: #c9a227;
+}
+
+/* 3. Modo oscuro */
+body.oscuro {
+  --bg: #0f1522;
+  --surface: #18202f;
+  --ink: #e7ecf3;
+  --muted: #a3aec2;
+  --line: #2c3648;
+  --seg: #2c3648;
+  --silver-soft: #1f2838;
+  --navy: #c9d6ee;
+  --red-soft: #3a1e22;
+  --amber-soft: #3a2f17;
+  --diag-marco: #b9c2cc;
+}

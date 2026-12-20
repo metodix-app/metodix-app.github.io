@@ -3,7 +3,7 @@
 Metodix es la plataforma de metodología y sesiones de fútbol formativo de Carlos Sánchez García (admin de Metodix y coordinador del Cimadevilla CF). Carlos no es programador: explícale cada paso en lenguaje sencillo y en español.
 
 ## Cómo está hecho
-- Una sola página: `index.html` (HTML, CSS y JavaScript juntos). Se publica con GitHub Pages en https://metodix-app.github.io desde la rama `main` de `metodix-app/metodix-app.github.io`.
+- Una sola página: `index.html` es el esqueleto; los estilos están en `css/` y el código en `js/`, cargados en orden (ver «Estructura de carpetas» en el README). `herramientas/juntar.mjs` genera la versión de un solo archivo en `dist/`. Se publica con GitHub Pages en https://metodix-app.github.io desde la rama `main` de `metodix-app/metodix-app.github.io`.
 - Datos y cuentas en Supabase (proyecto `rnbqhzoxmvavktleiblc`): tabla `docs` (documentos por club y ruta), `clubs`, `miembros`, `ejercicios`, `config_general`, `invitaciones`, `admins`. Permisos con RLS y funciones `security definer` en `supabase/*.sql`.
 - Correo con Brevo (SMTP configurado en Supabase).
 
@@ -25,7 +25,7 @@ Metodix es la plataforma de metodología y sesiones de fútbol formativo de Carl
 - Lo relacionado con Claude (revisar propuestas de ejercicios) solo lo ve Carlos como admin; los entrenadores solo ven «Proponer un ejercicio».
 
 ## Comprobaciones antes de dar algo por terminado
-1. Sintaxis del JavaScript de `index.html` sin errores.
+1. Sintaxis del JavaScript de los archivos de `js/` sin errores, y `node herramientas/juntar.mjs` funciona.
 2. Prueba en local con datos inventados de las pantallas tocadas (claro y oscuro, móvil y escritorio).
 3. Si hay SQL nuevo: aplicado en Supabase y comprobado con una consulta.
 4. Capturas para Carlos y PR abierta con explicación sencilla.

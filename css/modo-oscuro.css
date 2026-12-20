@@ -1,0 +1,177 @@
+/* ===== Modo oscuro ===== */
+body.oscuro {
+  color-scheme: dark;
+  background: var(--c-azul-10);
+}
+
+html:has(body.oscuro) {
+  background: var(--c-azul-10);
+}
+
+body.oscuro .band,
+body.oscuro.brand .band {
+  background: linear-gradient(
+    115deg,
+    var(--c-azul-14) 0%,
+    var(--c-azul-16) 60%,
+    var(--c-azul-12) 100%
+  );
+}
+
+body.oscuro {
+  .roles,
+  .footbar {
+    background: var(--c-azul-14-a92);
+  }
+
+  .subbar {
+    background: var(--c-azul-12);
+  }
+
+  .chip,
+  .btn.ghost,
+  .card,
+  .item,
+  .task,
+  .empty,
+  .alt,
+  .val,
+  .scroll {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  input,
+  select,
+  textarea {
+    background: var(--c-azul-11);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  th,
+  .thead {
+    background: var(--c-azul-17);
+  }
+
+  .date {
+    background: linear-gradient(160deg, var(--c-azul-08) 0%, var(--c-azul-19) 100%);
+  }
+
+  .pill {
+    background: var(--c-azul-21);
+    color: var(--ink);
+  }
+
+  .pill.gold {
+    background: var(--c-amarillo-16);
+    color: var(--c-naranja-71);
+  }
+
+  .banner {
+    background: var(--c-azul-16-2);
+  }
+
+  .note,
+  .isub {
+    color: var(--muted);
+  }
+
+  .band h1,
+  .band .club {
+    color: var(--ink);
+  }
+
+  .diag.img img {
+    filter: brightness(0.92);
+  }
+}
+
+.pill {
+  &.gana {
+    background: var(--c-verde-90);
+    color: var(--c-verde-27);
+  }
+
+  &.pierde {
+    background: var(--c-rojo-91);
+    color: var(--c-rojo-41);
+  }
+
+  &.empata {
+    background: var(--c-naranja-89);
+    color: var(--c-naranja-34);
+  }
+}
+
+.date.partido-d {
+  background: var(--gold);
+  color: var(--on-gold);
+
+  small {
+    color: var(--on-gold);
+  }
+}
+
+body.oscuro {
+  .date {
+    background: linear-gradient(160deg, var(--date-dk-1) 0%, var(--date-dk-2) 100%);
+    color: var(--c-blanco);
+  }
+
+  .date small {
+    color: var(--date-dk-sm);
+  }
+
+  .date.partido-d {
+    background: var(--gold);
+    color: var(--on-gold);
+  }
+
+  .date.partido-d small {
+    color: var(--on-gold);
+  }
+
+  .pill {
+    background: var(--c-azul-23);
+    color: var(--c-azul-87);
+    box-shadow: inset 0 0 0 1px var(--c-azul-35);
+  }
+
+  .pill.ok {
+    background: var(--c-verde-17);
+    color: var(--c-verde-73);
+    box-shadow: none;
+  }
+
+  .pill.mid {
+    background: var(--c-naranja-17);
+    color: var(--c-naranja-70);
+    box-shadow: none;
+  }
+
+  .pill.bad {
+    background: var(--c-rojo-18);
+    color: var(--c-rojo-79);
+    box-shadow: none;
+  }
+
+  .pill.gold {
+    box-shadow: none;
+  }
+
+  .pill.gana {
+    background: var(--c-verde-17);
+    color: var(--c-verde-73);
+  }
+
+  .pill.pierde {
+    background: var(--c-rojo-18);
+    color: var(--c-rojo-79);
+  }
+
+  .pill.empata {
+    background: var(--c-naranja-17);
+    color: var(--c-naranja-70);
+  }
+}
