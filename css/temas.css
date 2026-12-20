@@ -40,10 +40,6 @@ body {
     height: 4px;
     background: linear-gradient(90deg, var(--green) 0%, var(--sky) 60%, var(--gold) 100%);
   }
-
-  h1 small {
-    color: var(--green-deep);
-  }
 }
 
 .roles {
