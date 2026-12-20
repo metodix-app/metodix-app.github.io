@@ -23,154 +23,160 @@ body.oscuro.brand .band {
   background: linear-gradient(115deg, #162033 0%, #1b2536 60%, #141c2b 100%);
 }
 
-body.oscuro .roles,
-body.oscuro .footbar {
-  background: rgba(24, 32, 47, 0.92);
+body.oscuro {
+  .roles,
+  .footbar {
+    background: rgba(24, 32, 47, 0.92);
+  }
+
+  .subbar {
+    background: #141c2b;
+  }
+
+  .chip,
+  .btn.ghost,
+  .card,
+  .item,
+  .task,
+  .empty,
+  .alt,
+  .val,
+  .scroll {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  input,
+  select,
+  textarea {
+    background: #111827;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  th,
+  .thead {
+    background: #1f2838;
+  }
+
+  .date {
+    background: linear-gradient(160deg, #0b1220 0%, #1d2a44 100%);
+  }
+
+  .pill {
+    background: #243047;
+    color: var(--ink);
+  }
+
+  .pill.gold {
+    background: #3a3216;
+    color: #f2d27a;
+  }
+
+  .banner {
+    background: #1a2a3a;
+  }
+
+  .note,
+  .isub {
+    color: var(--muted);
+  }
+
+  .band h1,
+  .band .club {
+    color: var(--ink);
+  }
+
+  .diag.img img {
+    filter: brightness(0.92);
+  }
 }
 
-body.oscuro .subbar {
-  background: #141c2b;
-}
+.pill {
+  &.gana {
+    background: #ddf0e3;
+    color: #1f6b3a;
+  }
 
-body.oscuro .chip,
-body.oscuro .btn.ghost,
-body.oscuro .card,
-body.oscuro .item,
-body.oscuro .task,
-body.oscuro .empty,
-body.oscuro .alt,
-body.oscuro .val,
-body.oscuro .scroll {
-  background: var(--surface);
-  color: var(--ink);
-}
+  &.pierde {
+    background: #f7dedb;
+    color: #b3261e;
+  }
 
-body.oscuro input,
-body.oscuro select,
-body.oscuro textarea {
-  background: #111827;
-  color: var(--ink);
-  border-color: var(--line);
-}
-
-body.oscuro th,
-body.oscuro .thead {
-  background: #1f2838;
-}
-
-body.oscuro .date {
-  background: linear-gradient(160deg, #0b1220 0%, #1d2a44 100%);
-}
-
-body.oscuro .pill {
-  background: #243047;
-  color: var(--ink);
-}
-
-body.oscuro .pill.gold {
-  background: #3a3216;
-  color: #f2d27a;
-}
-
-body.oscuro .banner {
-  background: #1a2a3a;
-}
-
-body.oscuro .note,
-body.oscuro .isub {
-  color: var(--muted);
-}
-
-body.oscuro .band h1,
-body.oscuro .band .club {
-  color: var(--ink);
-}
-
-body.oscuro .diag.img img {
-  filter: brightness(0.92);
-}
-
-.pill.gana {
-  background: #ddf0e3;
-  color: #1f6b3a;
-}
-
-.pill.pierde {
-  background: #f7dedb;
-  color: #b3261e;
-}
-
-.pill.empata {
-  background: #f6ebd2;
-  color: #a86a06;
+  &.empata {
+    background: #f6ebd2;
+    color: #a86a06;
+  }
 }
 
 .date.partido-d {
   background: var(--gold);
   color: var(--on-gold);
+
+  small {
+    color: var(--on-gold);
+  }
 }
 
-.date.partido-d small {
-  color: var(--on-gold);
-}
+body.oscuro {
+  .date {
+    background: linear-gradient(160deg, var(--date-dk-1) 0%, var(--date-dk-2) 100%);
+    color: #fff;
+  }
 
-body.oscuro .date {
-  background: linear-gradient(160deg, var(--date-dk-1) 0%, var(--date-dk-2) 100%);
-  color: #fff;
-}
+  .date small {
+    color: var(--date-dk-sm);
+  }
 
-body.oscuro .date small {
-  color: var(--date-dk-sm);
-}
+  .date.partido-d {
+    background: var(--gold);
+    color: var(--on-gold);
+  }
 
-body.oscuro .date.partido-d {
-  background: var(--gold);
-  color: var(--on-gold);
-}
+  .date.partido-d small {
+    color: var(--on-gold);
+  }
 
-body.oscuro .date.partido-d small {
-  color: var(--on-gold);
-}
+  .pill {
+    background: #2e3646;
+    color: #d5dce8;
+    box-shadow: inset 0 0 0 1px #46506a;
+  }
 
-body.oscuro .pill {
-  background: #2e3646;
-  color: #d5dce8;
-  box-shadow: inset 0 0 0 1px #46506a;
-}
+  .pill.ok {
+    background: #1e3b2a;
+    color: #9bd8ae;
+    box-shadow: none;
+  }
 
-body.oscuro .pill.ok {
-  background: #1e3b2a;
-  color: #9bd8ae;
-  box-shadow: none;
-}
+  .pill.mid {
+    background: #3c301a;
+    color: #ebc77a;
+    box-shadow: none;
+  }
 
-body.oscuro .pill.mid {
-  background: #3c301a;
-  color: #ebc77a;
-  box-shadow: none;
-}
+  .pill.bad {
+    background: #3e1f1d;
+    color: #f2a9a2;
+    box-shadow: none;
+  }
 
-body.oscuro .pill.bad {
-  background: #3e1f1d;
-  color: #f2a9a2;
-  box-shadow: none;
-}
+  .pill.gold {
+    box-shadow: none;
+  }
 
-body.oscuro .pill.gold {
-  box-shadow: none;
-}
+  .pill.gana {
+    background: #1e3b2a;
+    color: #9bd8ae;
+  }
 
-body.oscuro .pill.gana {
-  background: #1e3b2a;
-  color: #9bd8ae;
-}
+  .pill.pierde {
+    background: #3e1f1d;
+    color: #f2a9a2;
+  }
 
-body.oscuro .pill.pierde {
-  background: #3e1f1d;
-  color: #f2a9a2;
-}
-
-body.oscuro .pill.empata {
-  background: #3c301a;
-  color: #ebc77a;
+  .pill.empata {
+    background: #3c301a;
+    color: #ebc77a;
+  }
 }
